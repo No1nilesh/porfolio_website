@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { work } from "../../data/content";
 import { lockScroll } from "../../lib/scroll";
+import { useFocusTrap } from "../../lib/useFocusTrap";
 import PreviewUI from "../ui/Previews";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -12,6 +13,19 @@ export default function CasePanel({ id, onClose, onNav }: { id: string | null; o
   const next = work[(idx + 1) % work.length];
   const scroller = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const [copied, setCopied] = useState(false);
+  useFocusTrap(panel, !!c);
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* clipboard blocked: the URL bar still has the link */
+    }
+  };
 
   useEffect(() => {
     if (!c) return;
@@ -44,6 +58,7 @@ export default function CasePanel({ id, onClose, onNav }: { id: string | null; o
             onClick={onClose}
           />
           <motion.aside
+            ref={panel}
             role="dialog"
             aria-modal="true"
             aria-labelledby="case-title"
@@ -56,7 +71,14 @@ export default function CasePanel({ id, onClose, onNav }: { id: string | null; o
                 Case {c.index} / {String(work.length).padStart(2, "0")}
               </span>
               <div className="flex items-center gap-2">
-                <span className="hidden eyebrow text-faint sm:inline">← → to browse</span>
+                <span className="hidden eyebrow text-faint lg:inline">← → to browse</span>
+                <button
+                  onClick={copyLink}
+                  className="rounded-full border border-line px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-muted transition-colors hover:border-paper hover:text-paper"
+                  aria-live="polite"
+                >
+                  {copied ? "Link copied" : "Copy link"}
+                </button>
                 <button
                   ref={closeBtn}
                   onClick={onClose}

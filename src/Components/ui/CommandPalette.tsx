@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { nav, profile, work } from "../../data/content";
 import { lockScroll, scrollToId } from "../../lib/scroll";
+import { useFocusTrap } from "../../lib/useFocusTrap";
+import LiquidGlass from "./LiquidGlass";
 
 type Cmd = { id: string; label: string; hint: string; run: () => void };
 
@@ -76,9 +78,12 @@ export default function CommandPalette({ open, setOpen, openCase }: { open: bool
 function PaletteBody({ cmds, exec, close }: { cmds: Cmd[]; exec: (c?: Cmd) => void; close: () => void }) {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
+  useFocusTrap(box, true);
   const list = cmds.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));
   return (
             <motion.div
+              ref={box}
               role="dialog"
               aria-label="Command menu"
               className="w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong bg-ink-2 shadow-2xl shadow-black/60"
@@ -145,12 +150,16 @@ export function Toast({ msg }: { msg: string | null }) {
       {msg && (
         <motion.div
           role="status"
-          className="fixed bottom-6 left-1/2 z-[95] -translate-x-1/2 rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 16 }}
+          className="fixed bottom-6 left-1/2 z-[95] -translate-x-1/2"
+          initial={{ y: 80, scale: 0.8 }}
+          animate={{ y: 0, scale: 1 }}
+          exit={{ y: 80, scale: 0.8 }}
+          transition={{ type: "spring", stiffness: 380, damping: 24 }}
         >
-          {msg}
+          <LiquidGlass className="flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-paper">
+            <span className="size-1.5 rounded-full bg-ember" />
+            {msg}
+          </LiquidGlass>
         </motion.div>
       )}
     </AnimatePresence>

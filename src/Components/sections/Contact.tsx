@@ -1,14 +1,20 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { profile } from "../../data/content";
 import { scrollToId } from "../../lib/scroll";
 import { Icons } from "../Icons/Icons";
 import LocalTime from "../ui/LocalTime";
 import Magnetic from "../ui/Magnetic";
+import LiquidGlass from "../ui/LiquidGlass";
 import { LineReveal, SectionLabel } from "../ui/Reveal";
 import { Toast } from "../ui/CommandPalette";
 
 export default function Contact() {
   const [toast, setToast] = useState<string | null>(null);
+  const foot = useRef<HTMLElement>(null);
+  // the closing signature rises into place as the page ends
+  const { scrollYProgress } = useScroll({ target: foot, offset: ["start end", "end end"] });
+  const sigY = useTransform(scrollYProgress, [0.55, 1], ["70%", "8%"]);
 
   const copy = async () => {
     try {
@@ -21,8 +27,8 @@ export default function Contact() {
   };
 
   return (
-    <footer id="contact" className="relative overflow-hidden border-t border-line">
-      <div className="mx-auto max-w-[1600px] px-5 pb-8 pt-24 sm:px-10 sm:pt-36">
+    <footer id="contact" ref={foot} className="relative overflow-hidden border-t border-line">
+      <div className="mx-auto max-w-[1600px] px-5 pb-8 pt-20 sm:px-10 sm:pt-28">
         <SectionLabel index="03">Contact</SectionLabel>
 
         <h2 className="display mt-10 text-[clamp(3.5rem,13vw,14rem)]">
@@ -48,11 +54,14 @@ export default function Contact() {
               <button
                 onClick={copy}
                 data-cursor="Copy"
-                className="flex size-36 items-center justify-center rounded-full bg-ember text-center text-sm font-medium text-ink transition-transform duration-500 hover:scale-105 sm:size-44"
+                className="block rounded-full transition-transform duration-500 hover:scale-105"
               >
-                Copy
-                <br />
-                email
+                {/* Tinted liquid glass: ember body with a glassy specular surface */}
+                <LiquidGlass shape="drop" strength={30} tint="rgb(255 106 61 / 0.9)" className="flex size-36 items-center justify-center text-center text-sm font-medium text-ink sm:size-44">
+                  Copy
+                  <br />
+                  email
+                </LiquidGlass>
               </button>
             </Magnetic>
             <div className="flex flex-col gap-3">
@@ -61,15 +70,12 @@ export default function Contact() {
                 { href: profile.linkedin, label: "LinkedIn", Icon: Icons.LinkedIn },
               ].map(({ href, label, Icon }) => (
                 <Magnetic key={label} strength={0.25}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 rounded-full border border-line-strong px-5 py-3 text-sm transition-colors hover:border-paper"
-                  >
-                    <Icon className="size-4" />
-                    {label}
-                    <span className="text-muted">↗</span>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="group block rounded-full">
+                    <LiquidGlass className="flex items-center gap-3 px-5 py-3 text-sm">
+                      <Icon className="size-4" />
+                      {label}
+                      <span className="text-muted transition-colors group-hover:text-ember">↗</span>
+                    </LiquidGlass>
                   </a>
                 </Magnetic>
               ))}
@@ -82,11 +88,17 @@ export default function Contact() {
           <span>
             Goa, IN — <LocalTime seconds /> IST
           </span>
-          <span>React · Motion · Tailwind · Lenis</span>
+          <span>React · Three.js · Motion · Tailwind</span>
           <button onClick={() => scrollToId("top")} className="link-u self-start text-paper sm:self-auto">
             Back to top ↑
           </button>
         </div>
+      </div>
+      {/* Signature: the name, edge to edge, sinking off the bottom of the page */}
+      <div aria-hidden className="pointer-events-none select-none overflow-hidden">
+        <motion.div style={{ y: sigY }} className="display whitespace-nowrap text-center text-[15vw] leading-[0.8] text-paper/[0.06]">
+          Nilesh <span className="serif-i text-ember/25">Gautam</span>
+        </motion.div>
       </div>
       <Toast msg={toast} />
     </footer>

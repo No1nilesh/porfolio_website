@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
-import profileImg from "../../assets/profile.jpg";
+import profileImg from "../../assets/profile.webp";
 import { experience, profile, sideProject, stack } from "../../data/content";
 import { FadeUp, LineReveal, SectionLabel } from "../ui/Reveal";
 
@@ -13,7 +13,7 @@ export default function About() {
   const clip = useTransform(scrollYProgress, [0, 0.35], ["inset(18% 12% 18% 12% round 24px)", "inset(0% 0% 0% 0% round 16px)"]);
 
   return (
-    <section id="about" className="mx-auto max-w-[1600px] px-5 py-24 sm:px-10 sm:py-36">
+    <section id="about" className="mx-auto max-w-[1600px] px-5 py-20 sm:px-10 sm:py-28">
       <SectionLabel index="02">About</SectionLabel>
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
@@ -37,6 +37,9 @@ export default function About() {
             <motion.img
               src={profileImg}
               alt="Nilesh Gautam on the Goa coastline at dusk"
+              width={896}
+              height={1200}
+              decoding="async"
               style={{ y: imgY, scale: 1.25 }}
               className="size-full object-cover grayscale-[35%] transition-[filter] duration-700 hover:grayscale-0"
               loading="lazy"

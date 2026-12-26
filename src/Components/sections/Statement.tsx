@@ -22,7 +22,7 @@ export default function Statement() {
   const words = TEXT.split(" ");
 
   return (
-    <section className="mx-auto max-w-[1600px] px-5 py-32 sm:px-10 sm:py-48">
+    <section className="mx-auto max-w-[1600px] px-5 py-24 sm:px-10 sm:py-36">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="eyebrow lg:col-span-3">(Approach)</div>
         <p ref={ref} className="text-[clamp(1.75rem,3.6vw,3.6rem)] font-medium leading-[1.12] tracking-[-0.03em] lg:col-span-9">

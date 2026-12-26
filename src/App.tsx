@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import { initSmoothScroll } from "./lib/scroll";
+import { work } from "./data/content";
 import Cursor from "./Components/ui/Cursor";
 import Preloader from "./Components/ui/Preloader";
 import CommandPalette from "./Components/ui/CommandPalette";
@@ -15,6 +16,12 @@ import Contact from "./Components/sections/Contact";
 
 const SEEN = "ng_intro_seen";
 
+// Case studies are deep-linkable: /#case/<id>
+const caseFromHash = () => {
+  const m = window.location.hash.match(/^#case\/([\w-]+)$/);
+  return m && work.some((w) => w.id === m[1]) ? m[1] : null;
+};
+
 export default function App() {
   const [loading, setLoading] = useState(() => {
     try {
@@ -25,7 +32,7 @@ export default function App() {
   });
   const [ready, setReady] = useState(!loading);
   const [palette, setPalette] = useState(false);
-  const [caseId, setCaseId] = useState<string | null>(null);
+  const [caseId, setCaseId] = useState<string | null>(caseFromHash);
 
   useEffect(() => initSmoothScroll(), []);
 
@@ -39,8 +46,25 @@ export default function App() {
     setTimeout(() => setReady(true), 350);
   }, []);
 
-  const openCase = useCallback((id: string) => setCaseId(id), []);
-  const closeCase = useCallback(() => setCaseId(null), []);
+  // Keep the URL in step with the open case so links can be shared and Back closes the panel
+  useEffect(() => {
+    const onPop = () => setCaseId(caseFromHash());
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const openCase = useCallback((id: string) => {
+    const url = `#case/${id}`;
+    if (caseFromHash()) window.history.replaceState({ case: true }, "", url);
+    else window.history.pushState({ case: true }, "", url);
+    setCaseId(id);
+  }, []);
+
+  const closeCase = useCallback(() => {
+    if (window.history.state?.case) window.history.back();
+    else window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    setCaseId(null);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">

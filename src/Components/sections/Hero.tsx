@@ -1,9 +1,10 @@
 import { motion, useScroll, useTransform } from "motion/react";
-import { lazy, Suspense, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { profile } from "../../data/content";
 import { scrollToId } from "../../lib/scroll";
 import DotField from "../ui/DotField";
 import Magnetic from "../ui/Magnetic";
+import LiquidGlass from "../ui/LiquidGlass";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -16,6 +17,7 @@ function SplitWord({ word, ready, delay }: { word: string; ready: boolean; delay
       {word.split("").map((ch, i) => (
         <motion.span
           key={i}
+          data-prox
           className="inline-block"
           initial={{ y: "110%", rotate: 6 }}
           animate={ready ? { y: "0%", rotate: 0 } : {}}
@@ -34,6 +36,40 @@ export default function Hero({ ready }: { ready: boolean }) {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "28%"]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const fieldY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+
+  // Variable-weight name: letters near the cursor thicken (Geist 400 → 700)
+  useEffect(() => {
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const host = ref.current;
+    if (!fine || calm || !host) return;
+    const letters = [...host.querySelectorAll<HTMLElement>("[data-prox]")];
+    const w = letters.map(() => 500);
+    const p = { x: -9999, y: -9999 };
+    let id = 0;
+    const move = (e: PointerEvent) => {
+      p.x = e.clientX;
+      p.y = e.clientY;
+    };
+    const tick = () => {
+      id = requestAnimationFrame(tick);
+      if (window.scrollY > window.innerHeight) return; // hero off-screen: idle
+      letters.forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        const d = Math.hypot(r.left + r.width / 2 - p.x, r.top + r.height / 2 - p.y);
+        const f = Math.max(0, 1 - d / 380);
+        const target = 430 + 270 * f * f;
+        w[i] += (target - w[i]) * 0.14;
+        el.style.fontVariationSettings = `"wght" ${w[i].toFixed(1)}`;
+      });
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    id = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener("pointermove", move);
+    };
+  }, []);
 
   const meta = [
     { k: "Currently", v: `${profile.role} at ${profile.company}` },
@@ -83,6 +119,14 @@ export default function Hero({ ready }: { ready: boolean }) {
             <SplitWord word={profile.lastName} ready={ready} delay={0.2} />
           </span>
         </h1>
+        <motion.p
+          className="serif-i mt-4 text-2xl leading-tight text-muted md:hidden"
+          initial={{ opacity: 0, y: 12 }}
+          animate={ready ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1.2, delay: 0.8, ease }}
+        >
+          building software that opens <span className="text-ember">real doors</span>.
+        </motion.p>
 
         <motion.div
           className="mt-10 grid grid-cols-1 gap-8 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-12"
@@ -106,17 +150,20 @@ export default function Hero({ ready }: { ready: boolean }) {
               <button
                 onClick={() => scrollToId("work")}
                 data-cursor="Scroll"
-                className="group flex size-24 items-center justify-center rounded-full border border-line-strong text-paper transition-colors hover:border-ember hover:bg-ember hover:text-ink"
+                className="group block rounded-full transition-transform duration-500 hover:scale-105"
                 aria-label="Scroll to selected work"
               >
-                <motion.span animate={{ y: [0, 5, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }} className="text-xl">
-                  ↓
-                </motion.span>
+                <LiquidGlass shape="drop" strength={44} className="flex size-24 items-center justify-center text-paper">
+                  <motion.span animate={{ y: [0, 5, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }} className="text-xl transition-colors group-hover:text-ember">
+                    ↓
+                  </motion.span>
+                </LiquidGlass>
               </button>
             </Magnetic>
           </div>
         </motion.div>
       </motion.div>
+
     </section>
   );
 }
