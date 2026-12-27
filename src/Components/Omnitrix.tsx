@@ -781,25 +781,22 @@ export default function OmnitrixCore({ onExit }: OmnitrixCoreProps) {
       </div>
 
       {/* ── BOTTOM HUD & TACTILE INTERACTION PANEL ── */}
-      {/* <div className="w-full max-w-sm flex flex-col items-center text-center px-4 z-20">
-        {state === "active" && (
-          <div className="flex flex-col items-center w-full">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/90 border border-emerald-500/40">
-              <span className="text-[11px] font-mono font-bold text-emerald-400 tracking-wider">
-                {currentAlien.name}
-              </span>
-              <span className="text-[10px] text-slate-500">•</span>
-              <span className="text-[10px] font-mono text-slate-300">
-                {currentAlien.devSkill}
-              </span>
-            </div>
-            <p className="text-[10px] font-mono text-emerald-500/80 tracking-wide">
-              {currentAlien.power} · {currentAlien.species} (
-              {currentAlien.homeWorld})
-            </p>
+      {state === "active" && (
+        <div className="w-full max-w-sm flex flex-col items-center text-center px-4 z-20 mt-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/90 border border-emerald-500/40 shadow-sm">
+            <span className="text-[11px] font-mono font-bold text-emerald-400 tracking-wider">
+              {currentAlien.name}
+            </span>
+            <span className="text-[10px] text-slate-500">•</span>
+            <span className="text-[10px] font-mono text-slate-300">
+              {currentAlien.devSkill}
+            </span>
           </div>
-        )}
-      </div> */}
+          <p className="text-[10px] font-mono text-emerald-500/80 tracking-wide mt-1">
+            {currentAlien.power} · {currentAlien.species} ({currentAlien.homeWorld})
+          </p>
+        </div>
+      )}
     </div>
   );
 }
