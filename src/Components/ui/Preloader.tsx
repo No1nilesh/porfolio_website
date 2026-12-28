@@ -21,7 +21,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[90] flex flex-col justify-between bg-ink p-6 sm:p-10"
+      className="fixed inset-0 z-90 flex flex-col justify-between bg-ink p-6 sm:p-10"
       exit={{ clipPath: "inset(0 0 100% 0)" }}
       initial={{ clipPath: "inset(0 0 0% 0)" }}
       transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}

@@ -50,7 +50,7 @@ export default function CasePanel({ id, onClose, onNav }: { id: string | null; o
   return (
     <AnimatePresence>
       {c && (
-        <motion.div className="fixed inset-0 z-[75]" initial="closed" animate="open" exit="closed">
+        <motion.div className="fixed inset-0 z-75" initial="closed" animate="open" exit="closed">
           <motion.div
             className="absolute inset-0 bg-ink/70 backdrop-blur-sm"
             variants={{ open: { opacity: 1 }, closed: { opacity: 0 } }}
@@ -113,8 +113,8 @@ export default function CasePanel({ id, onClose, onNav }: { id: string | null; o
                     ))}
                   </dl>
 
-                  <div className="mt-12 w-full rounded-2xl border border-line bg-ink-2 p-4 sm:aspect-[16/9] sm:p-12">
-                    <div className="mx-auto h-[250px] max-w-xl sm:h-full">
+                  <div className="mt-12 w-full rounded-2xl border border-line bg-ink-2 p-4 sm:aspect-video sm:p-12">
+                    <div className="mx-auto h-62.5 max-w-xl sm:h-full">
                       <PreviewUI kind={c.preview} />
                     </div>
                   </div>

@@ -50,7 +50,7 @@ function Card({ c, onOpen, wide }: { c: CaseStudy; onOpen: (id: string) => void;
       </div>
 
       <div className={`relative my-6 flex flex-1 items-center justify-center ${wide ? "" : "h-52 sm:h-60"}`} style={{ perspective: 1000 }}>
-        <motion.div className={`w-full ${wide ? "h-[min(34vh,320px)] max-w-[560px]" : "h-full max-w-[520px]"}`} style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}>
+        <motion.div className={`w-full ${wide ? "h-[min(34vh,320px)] max-w-140" : "h-full max-w-130"}`} style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}>
           <PreviewUI kind={c.preview} />
         </motion.div>
       </div>

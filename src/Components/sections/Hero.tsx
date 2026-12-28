@@ -78,10 +78,10 @@ export default function Hero({ ready }: { ready: boolean }) {
   ];
 
   return (
-    <section ref={ref} id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden">
+    <section ref={ref} id="top" className="relative flex min-h-svh flex-col overflow-hidden">
       {/* 3D point terrain; the flat dot grid shows while three.js loads */}
       <motion.div
-        className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0%,black_30%,black_80%,transparent_100%)]"
+        className="absolute inset-0 mask-[linear-gradient(to_bottom,transparent_0%,black_30%,black_80%,transparent_100%)]"
         style={{ y: fieldY }}
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : {}}

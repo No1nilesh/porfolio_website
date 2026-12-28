@@ -68,7 +68,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-paper focus:px-3 focus:py-2 focus:text-ink">
+      <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded focus:bg-paper focus:px-3 focus:py-2 focus:text-ink">
         Skip to work
       </a>
       <AnimatePresence>{loading && <Preloader onDone={finishIntro} />}</AnimatePresence>

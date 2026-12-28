@@ -62,9 +62,9 @@ export default function Nav({ ready, onPalette }: { ready: boolean; onPalette: (
 
   return (
     <>
-      <motion.div className="fixed left-0 right-0 top-0 z-[70] h-px origin-left bg-ember" style={{ scaleX: progress }} />
+      <motion.div className="fixed left-0 right-0 top-0 z-70 h-px origin-left bg-ember" style={{ scaleX: progress }} />
       <motion.header
-        className="fixed inset-x-0 top-0 z-[65]"
+        className="fixed inset-x-0 top-0 z-65"
         initial={{ y: -40, opacity: 0 }}
         animate={ready ? { y: hidden && !menu ? "-130%" : 0, opacity: 1 } : {}}
         transition={{ duration: hidden ? 0.5 : 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -86,7 +86,7 @@ export default function Nav({ ready, onPalette }: { ready: boolean; onPalette: (
                     {on && (
                       <motion.span
                         layoutId="nav-bubble"
-                        className="absolute inset-0 rounded-full bg-white/[0.09] shadow-[inset_0_1px_0.5px_rgb(255_255_255/0.45),inset_0_-1px_0.5px_rgb(255_255_255/0.1)]"
+                        className="absolute inset-0 rounded-full bg-white/9 shadow-[inset_0_1px_0.5px_rgb(255_255_255/0.45),inset_0_-1px_0.5px_rgb(255_255_255/0.1)]"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -118,7 +118,7 @@ export default function Nav({ ready, onPalette }: { ready: boolean; onPalette: (
             </span>
             <button
               onClick={onPalette}
-              className="hidden rounded-full bg-white/[0.07] px-3 py-2 text-paper/85 shadow-[inset_0_1px_0.5px_rgb(255_255_255/0.35)] transition-colors hover:bg-white/[0.12] hover:text-paper md:inline-block"
+              className="hidden rounded-full bg-white/[0.07] px-3 py-2 text-paper/85 shadow-[inset_0_1px_0.5px_rgb(255_255_255/0.35)] transition-colors hover:bg-white/12 hover:text-paper md:inline-block"
               aria-label="Open command menu"
               data-cursor="Menu"
             >
@@ -149,7 +149,7 @@ export default function Nav({ ready, onPalette }: { ready: boolean; onPalette: (
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="fixed inset-0 z-[64] flex flex-col justify-between bg-ink px-5 pb-8 pt-28 md:hidden"
+            className="fixed inset-0 z-64 flex flex-col justify-between bg-ink px-5 pb-8 pt-28 md:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
