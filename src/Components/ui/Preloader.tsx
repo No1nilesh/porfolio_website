@@ -1,22 +1,47 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { onHeroReady } from "../../lib/heroReady";
 
-/** Counter-driven intro. Shown once per session; skipped entirely with reduced motion. */
+const MIN = 1.4; // seconds the counter always takes
+const MAX = 5; // give up waiting for the 3D scene after this
+
+/**
+ * Intro counter. It runs to 90 on time, then waits for the hero scene to be drawn.
+ * Shown once per session; skipped entirely with reduced motion.
+ */
 export default function Preloader({ onDone }: { onDone: () => void }) {
   const [n, setN] = useState(0);
 
   useEffect(() => {
-    const start = performance.now();
-    const dur = 1500;
+    let ready = false;
     let id = 0;
+    let timer = 0;
+    let shown = 0;
+    const start = performance.now();
+    let last = start;
+    const off = onHeroReady(() => (ready = true));
+
     const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / dur);
-      setN(Math.round((1 - Math.pow(1 - p, 3)) * 100));
-      if (p < 1) id = requestAnimationFrame(tick);
-      else setTimeout(onDone, 250);
+      const s = (t - start) / 1000;
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      const go = s > MIN && (ready || s > MAX);
+      const target = go ? 100 : 90 * (1 - Math.pow(1 - Math.min(1, s / MIN), 3));
+      shown += (target - shown) * (1 - Math.exp(-dt * 9));
+      if (go && shown > 99.3) {
+        setN(100);
+        timer = window.setTimeout(onDone, 200);
+        return;
+      }
+      setN(Math.floor(shown));
+      id = requestAnimationFrame(tick);
     };
     id = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(id);
+    return () => {
+      off();
+      cancelAnimationFrame(id);
+      clearTimeout(timer);
+    };
   }, [onDone]);
 
   return (

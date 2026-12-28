@@ -77,9 +77,9 @@ export default function App() {
       <Nav ready={ready} onPalette={() => setPalette(true)} />
       <main>
         <Hero ready={ready} />
-        <Marquee />
         <Statement />
         <Work onOpen={openCase} />
+        <Marquee />
         <About />
       </main>
       <Contact />
