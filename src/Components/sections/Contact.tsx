@@ -49,37 +49,31 @@ export default function Contact() {
             </a>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 lg:col-span-6 lg:justify-end">
-            <Magnetic strength={0.4}>
+          <div className="grid grid-cols-2 items-center gap-3 sm:flex sm:flex-wrap lg:col-span-6 lg:justify-end">
+            <Magnetic strength={0.2} className="col-span-2">
               <button
                 onClick={copy}
                 data-cursor="Copy"
-                className="block rounded-full transition-transform duration-500 hover:scale-105"
+                className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-paper px-7 text-[15px] font-medium text-ink transition-colors duration-300 hover:bg-ember"
               >
-                {/* Tinted liquid glass: ember body with a glassy specular surface */}
-                <LiquidGlass shape="drop" strength={30} tint="rgb(255 106 61 / 0.9)" className="flex size-36 items-center justify-center text-center text-sm font-medium text-ink sm:size-44">
-                  Copy
-                  <br />
-                  email
-                </LiquidGlass>
+                <Icons.Copy className="size-4" />
+                Copy email
               </button>
             </Magnetic>
-            <div className="flex flex-col gap-3">
-              {[
-                { href: profile.github, label: "GitHub", Icon: Icons.Github },
-                { href: profile.linkedin, label: "LinkedIn", Icon: Icons.LinkedIn },
-              ].map(({ href, label, Icon }) => (
-                <Magnetic key={label} strength={0.25}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" className="group block rounded-full">
-                    <LiquidGlass className="flex items-center gap-3 px-5 py-3 text-sm">
-                      <Icon className="size-4" />
-                      {label}
-                      <span className="text-muted transition-colors group-hover:text-ember">↗</span>
-                    </LiquidGlass>
-                  </a>
-                </Magnetic>
-              ))}
-            </div>
+            {[
+              { href: profile.github, label: "GitHub", Icon: Icons.Github },
+              { href: profile.linkedin, label: "LinkedIn", Icon: Icons.LinkedIn },
+            ].map(({ href, label, Icon }) => (
+              <Magnetic key={label} strength={0.2}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="group block rounded-full">
+                  <LiquidGlass className="flex h-14 items-center justify-center gap-3 px-6 text-[15px]">
+                    <Icon className="size-4" />
+                    {label}
+                    <span className="text-muted transition-[color,translate] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ember">↗</span>
+                  </LiquidGlass>
+                </a>
+              </Magnetic>
+            ))}
           </div>
         </div>
 

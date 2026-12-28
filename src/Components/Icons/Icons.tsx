@@ -12,4 +12,11 @@ const LinkedIn = ({ className }: IconProps) => (
   </svg>
 );
 
-export const Icons = { Github, LinkedIn };
+const Copy = ({ className }: IconProps) => (
+  <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
+    <rect x="5.7" y="5.7" width="8.1" height="8.1" rx="1.8" />
+    <path d="M10.6 5.4V4a1.8 1.8 0 0 0-1.8-1.8H4A1.8 1.8 0 0 0 2.2 4v4.8A1.8 1.8 0 0 0 4 10.6h1.4" strokeLinecap="round" />
+  </svg>
+);
+
+export const Icons = { Github, LinkedIn, Copy };

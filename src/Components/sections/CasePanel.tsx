@@ -113,10 +113,8 @@ export default function CasePanel({ id, onClose, onNav }: { id: string | null; o
                     ))}
                   </dl>
 
-                  <div className="mt-12 w-full rounded-2xl border border-line bg-ink-2 p-4 sm:aspect-video sm:p-12">
-                    <div className="mx-auto h-62.5 max-w-xl sm:h-full">
-                      <PreviewUI kind={c.preview} />
-                    </div>
+                  <div className="mt-12 aspect-5/4 w-full sm:aspect-16/10">
+                    <PreviewUI kind={c.preview} />
                   </div>
                   <p className="mt-3 eyebrow text-faint">Interactive sketch of the idea. Not a product screenshot.</p>
 

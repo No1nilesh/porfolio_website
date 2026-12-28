@@ -73,7 +73,7 @@ export default function Nav({ ready, onPalette }: { ready: boolean; onPalette: (
           <LiquidGlass className="flex h-11 items-center px-4">
             <button onClick={() => go("top")} className="flex items-baseline gap-2 text-paper" data-cursor="Top" aria-label="Back to top">
               <span className="serif-i text-2xl leading-none">ng</span>
-              <span className="hidden eyebrow text-paper/60 sm:inline">/ {profile.role}</span>
+              <span className="hidden eyebrow text-paper/90 sm:inline">/ {profile.role}</span>
             </button>
           </LiquidGlass>
 
@@ -97,9 +97,9 @@ export default function Nav({ ready, onPalette }: { ready: boolean; onPalette: (
                         e.preventDefault();
                         go(n.id);
                       }}
-                      className={`relative block rounded-full px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-colors ${on ? "text-paper" : "text-paper/55 hover:text-paper"}`}
+                      className={`relative block rounded-full px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-colors ${on ? "text-paper" : "text-paper/75 hover:text-paper"}`}
                     >
-                      <span className="mr-1.5 text-paper/35">0{i + 1}</span>
+                      <span className="mr-1.5 text-paper/50">0{i + 1}</span>
                       <ScrambleText text={n.label} />
                     </a>
                   </li>

@@ -1,20 +1,28 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
-/** Masked line reveal: text slides up from behind a clip as it enters view. */
+/**
+ * Masked line reveal: text slides up from behind a clip as it enters view.
+ * The wrapper watches the viewport, not the text: while hidden, the text is fully
+ * clipped, so an observer on it would never fire. The clip box is padded past the
+ * line box (and pulled back by margins) so descenders and italics are not cut off.
+ */
 export function LineReveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   return (
-    <span className={`block overflow-hidden pb-[0.08em] ${className ?? ""}`}>
+    <motion.span
+      className={`-mx-[0.1em] -mb-[0.2em] block overflow-hidden px-[0.1em] pb-[0.28em] ${className ?? ""}`}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, margin: "-10% 0px" }}
+    >
       <motion.span
         className="block"
-        initial={{ y: "105%" }}
-        whileInView={{ y: "0%" }}
-        viewport={{ once: true, margin: "-10% 0px" }}
+        variants={{ hidden: { y: "140%" }, shown: { y: "0%" } }}
         transition={{ duration: 1.1, delay, ease: [0.16, 1, 0.3, 1] }}
       >
         {children}
       </motion.span>
-    </span>
+    </motion.span>
   );
 }
 

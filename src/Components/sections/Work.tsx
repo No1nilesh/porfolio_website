@@ -18,10 +18,15 @@ function useIsDesktop() {
   return is;
 }
 
-/** A case card whose live preview tilts toward the pointer. */
+/**
+ * A case card. The interface is shot like a product: tilted in perspective, larger
+ * than the card and running off its edge. Moving the pointer turns it slightly.
+ */
 function Card({ c, onOpen, wide }: { c: CaseStudy; onOpen: (id: string) => void; wide: boolean }) {
-  const rx = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
-  const ry = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
+  const rx = useSpring(useMotionValue(0), { stiffness: 90, damping: 20 });
+  const ry = useSpring(useMotionValue(0), { stiffness: 90, damping: 20 });
+  const rotateX = useTransform(rx, (v) => 20 + v);
+  const rotateY = useTransform(ry, (v) => -19 + v);
 
   return (
     <button
@@ -30,35 +35,51 @@ function Card({ c, onOpen, wide }: { c: CaseStudy; onOpen: (id: string) => void;
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse") return;
         const r = e.currentTarget.getBoundingClientRect();
-        ry.set(((e.clientX - r.left) / r.width - 0.5) * 16);
-        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 12);
+        ry.set(((e.clientX - r.left) / r.width - 0.5) * 9);
+        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 7);
       }}
       onPointerLeave={() => {
         rx.set(0);
         ry.set(0);
       }}
-      className={`group relative flex shrink-0 flex-col overflow-hidden rounded-3xl border border-line bg-ink-2/70 text-left transition-colors duration-500 hover:border-line-strong ${
-        wide ? "h-[72vh] w-[min(64vw,1040px)] p-8 xl:p-10" : "w-full p-5 sm:p-7"
+      className={`group relative flex shrink-0 flex-col justify-between overflow-hidden bg-ink-2 text-left ${
+        wide ? "h-[74vh] w-[min(66vw,1080px)] rounded-[1.75rem] p-8 xl:p-10" : "min-h-[30rem] w-full rounded-3xl p-5 sm:min-h-[36rem] sm:p-8"
       }`}
     >
-      {/* warm glow behind the preview */}
-      <span className="pointer-events-none absolute -right-1/4 -top-1/3 size-[70%] rounded-full bg-ember/10 blur-3xl transition-opacity duration-700 group-hover:opacity-100 lg:opacity-60" />
+      {/* a wedge of light, as if from a door left ajar */}
+      <span
+        aria-hidden
+        className="absolute inset-0 opacity-70 transition-opacity duration-1000 group-hover:opacity-100"
+        style={{ background: "linear-gradient(248deg, rgb(255 150 100 / 0.2), rgb(255 106 61 / 0.07) 34%, transparent 34.2%)" }}
+      />
+
+      <span
+        aria-hidden
+        className={`absolute inset-x-0 top-0 h-[78%] ${wide ? "mask-[linear-gradient(to_bottom,black_52%,transparent_88%)]" : "mask-[linear-gradient(to_bottom,black_40%,transparent_74%)]"}`}
+        style={{ perspective: 1700 }}
+      >
+        <motion.span
+          className={`absolute block aspect-[16/10] ${wide ? "left-[13%] top-[15%] w-[98%]" : "left-[8%] top-[17%] w-[128%] sm:w-[108%]"}`}
+          style={{ rotateX, rotateY, rotateZ: 5, transformOrigin: "40% 40%" }}
+        >
+          <span className="block size-full rounded-[1.2vw] shadow-[-30px_50px_80px_-20px_rgb(0_0_0/0.75),-10px_18px_30px_-10px_rgb(0_0_0/0.5)]">
+            <PreviewUI kind={c.preview} />
+          </span>
+        </motion.span>
+      </span>
+
+      {/* rim: brighter where the light comes in */}
+      <span aria-hidden className="absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgb(237_234_227/0.09)] transition-shadow duration-700 group-hover:shadow-[inset_0_0_0_1px_rgb(237_234_227/0.2)]" />
 
       <div className="relative flex items-start justify-between gap-4">
         <span className="font-mono text-xs text-ember">{c.index}</span>
         <span className="eyebrow text-right">{c.kicker}</span>
       </div>
 
-      <div className={`relative my-6 flex flex-1 items-center justify-center ${wide ? "" : "h-52 sm:h-60"}`} style={{ perspective: 1000 }}>
-        <motion.div className={`w-full ${wide ? "h-[min(34vh,320px)] max-w-140" : "h-full max-w-130"}`} style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}>
-          <PreviewUI kind={c.preview} />
-        </motion.div>
-      </div>
-
       <div className="relative">
-        <h3 className={`font-medium leading-[0.95] tracking-[-0.04em] ${wide ? "text-[clamp(2.4rem,4vw,4.4rem)]" : "text-3xl sm:text-4xl"}`}>{c.title}</h3>
+        <h3 className={`font-medium leading-[0.95] tracking-[-0.04em] ${wide ? "text-[clamp(2.4rem,4vw,4.4rem)]" : "text-[2rem] sm:text-5xl"}`}>{c.title}</h3>
         <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-          <p className="max-w-md text-sm leading-relaxed text-muted">{c.summary}</p>
+          <p className="max-w-md text-[15px] leading-relaxed text-muted">{c.summary}</p>
           <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-paper">
             Read case
             <span className="inline-block transition-transform duration-500 group-hover:translate-x-1.5">→</span>
