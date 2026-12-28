@@ -41,11 +41,6 @@ body {
 
 ::selection { background: var(--color-ember); color: var(--color-ink); }
 
-:focus-visible {
-  outline: 1.5px solid var(--color-ember);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
 
 /* Film grain — keeps flat blacks from looking digital */
 .grain {
